@@ -1,0 +1,16 @@
+# Core UI & App
+streamlit>=1.38.0
+python-dotenv>=1.0.1
+pydantic>=2.7.0
+
+# LLM Client (OpenAI-compatible: works with OpenAI, Groq, OpenRouter, Gemini OpenAI endpoint, Ollama)
+openai>=1.50.0
+
+# Live Web Search & Webpage Extraction
+ddgs>=6.0.0
+requests>=2.32.0
+beautifulsoup4>=4.12.3
+
+# Testing
+pytest>=8.3.0
+pytest-mock>=3.14.0

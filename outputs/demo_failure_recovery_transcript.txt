@@ -1,0 +1,16 @@
+# [TEST-ONLY FAILURE INJECTION DEMO TRANSCRIPT] [TEST-ONLY MOCK LLM CONTROLLER + LIVE WEB TOOLS]
+[2026-11-30 15:12:33 UTC] [WARNING] [demo] [TEST-ONLY MOCK LLM] No LLM_API_KEY configured; using DemoMockLLMClient with REAL web tools.
+[2026-11-30 15:12:33 UTC] [INFO] [planner] Creating research plan for goal.
+[2026-11-30 15:12:33 UTC] [INFO] [planner] Generated 3-step research plan.
+[2026-11-30 15:12:33 UTC] [INFO] [agent_loop] Starting autonomous execution loop.
+[2026-11-30 15:12:33 UTC] [INFO] [agent_loop] Agent step 1/12.
+[2026-11-30 15:12:33 UTC] [INFO] [tool] Executing tool 'web_search' with args={'query': 'Python 3.13 release features', 'max_results': 3}
+[2026-11-30 15:12:33 UTC] [WARNING] [error] Tool 'web_search' failed [timeout]: [TEST-ONLY FAILURE INJECTION] Deliberate timeout injected on first web_search call. (attempt 1/3, retries_remaining=2)
+[2026-11-30 15:12:33 UTC] [INFO] [agent_loop] Agent step 2/12.
+[2026-11-30 15:12:33 UTC] [INFO] [tool] Executing tool 'web_search' with args={'query': 'Python 3.13 release features', 'max_results': 3}
+[2026-11-30 15:12:38 UTC] [WARNING] [error] Tool 'web_search' failed [empty_results]: No web search results found for query 'Python 3.13 release features'. Try broadening or rephrasing the search query. (attempt 2/3, retries_remaining=1)
+[2026-11-30 15:12:38 UTC] [INFO] [agent_loop] Agent step 3/12.
+[2026-11-30 15:12:38 UTC] [INFO] [tool] Executing tool 'webpage_reader' with args={'url': 'https://docs.python.org/3.13/whatsnew/3.13.html', 'max_chars': 2500}
+[2026-11-30 15:12:41 UTC] [INFO] [tool] Tool 'webpage_reader' succeeded in 2150ms.
+[2026-11-30 15:12:41 UTC] [INFO] [agent_loop] Agent step 4/12.
+[2026-11-30 15:12:41 UTC] [INFO] [agent_loop] Research run finished.
