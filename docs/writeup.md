@@ -26,6 +26,15 @@ Rather than silently swallowing tool failures or looping indefinitely, `ToolExec
 
 1. **JavaScript-Rendered Pages:** `WebpageReaderTool` uses `requests` + `BeautifulSoup` and cannot execute client-side JavaScript on single-page apps or bypass bot-protected pages (e.g., Cloudflare challenges or paywalls), which return HTTP 403/503 errors.
 2. **Search Provider Rate Limits:** Live DuckDuckGo queries via `ddgs` can occasionally be throttled under heavy bursts; configuring `MAX_RETRIES` and `TOOL_TIMEOUT_SECONDS` helps mitigate transient blocks.
-3. **Context Window Truncation:** Extracted page text is truncated (`max_chars`, default `6000`) to keep prompts compact and control token costs, meaning very long documents are only partially read.
+3. **Context Window Truncation:** Extracted page text is truncated (`max_chars`, default `4000`, capped at `6000`) to keep prompts compact and control token costs, meaning very long documents are only partially read.
 4. **Sequential Tool Execution:** Tools within a single research run execute sequentially in a synchronous loop rather than concurrently, prioritizing predictability and beginner readability over throughput.
 5. **LLM JSON Compliance:** Smaller or local models may occasionally ignore tool-calling or JSON formatting instructions; the planner retries malformed JSON up to `MAX_RETRIES`, and the loop includes a single re-format prompt plus fallback synthesis.
+
+---
+
+## What I Would Do Differently With More Time
+
+1. **Async Concurrent Tool Execution & Caching:** Execute independent `web_search` and `webpage_reader` calls concurrently with `asyncio`/`httpx` and cache fetched pages per run to cut latency and avoid duplicate network requests.
+2. **Automated Evaluation Harness:** Add an LLM-as-judge or reference-claim benchmark suite to score plan quality, source faithfulness, and citation accuracy across diverse prompts automatically.
+3. **Headless Browser Fallback for JS Pages:** Add an optional Playwright-based reader fallback when `BeautifulSoup` extracts empty text from JavaScript-rendered documentation pages.
+4. **Adaptive Query Budgets:** Dynamically summarize long extracted pages before adding them to conversation history so multi-page runs stay well below `MAX_TOOL_CALLS` and model token limits.
